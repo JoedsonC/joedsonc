@@ -1,9 +1,12 @@
-name: Generate Pac-Man Contribution Graph
+name: generate arcade contribution graphs
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "0 0 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -11,20 +14,18 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Generate Pac-Man SVG (Light & Dark)
+      - name: Generate Pac-Man SVG
         uses: abozanona/pacman-contribution-graph@main
         with:
           github_user_name: ${{ github.repository_owner }}
-          output_file: |
-            output/pacman-contribution-graph.svg
-            output/pacman-contribution-graph-dark.svg?theme=dark
+          games: "pacman"
 
-      - name: Push to output branch
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Push SVGs to output branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: output
-          publish_branch: output
-          force_orphan: true
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
