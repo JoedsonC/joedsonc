@@ -20,6 +20,7 @@ e que cada linha de código é um passo a mais em direção a algo maior.
 
 ![C](https://img.shields.io/badge/C-5C6BC0?style=for-the-badge&logo=c&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+![Java](https://img.shields.io/badge/Java-007396?style=for-the-badge) ![](https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg)
 ![Java](https://img.shields.io/badge/Java-007396?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-1565C0?style=for-the-badge&logo=python&logoColor=FFD600)
 
